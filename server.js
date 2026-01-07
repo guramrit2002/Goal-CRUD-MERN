@@ -1,8 +1,12 @@
 const express = require('express')
 const dotenv = require('dotenv').config()
+const connectDb = require('./config/db')
 const {errorHandler} = require('./middleware/errorMiddleware')
 const port = process.env.PORT
 const app = express()
+
+// making connection with db
+connectDb()
 
 // middlewares for parsing request body
 app.use(express.json())
