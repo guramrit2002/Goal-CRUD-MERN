@@ -1,8 +1,11 @@
-const { text } = require("body-parser")
 const mongoose = require("mongoose")
-const { type } = require("node:os")
 
 const goalSchema = mongoose.Schema({
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            required: true,
+            ref: 'User'
+        },
         text: {
             type: String,
             required: [true,"Please add text value."],

@@ -1,3 +1,21 @@
+const authError = (errors) => {
+  return {
+    message: 'Not Authorized',
+    statusCode: 401,
+    type: 'AUTH',
+    errors
+  }
+}
+
+const noToken = (errors) => {
+  return {
+    message: 'No Token Provided',
+    statusCode: 401,
+    type: 'AUTH',
+    errors
+  }
+}
+
 const validationError = (errors) => {
   return {
     message: 'Validation failed',
@@ -27,4 +45,6 @@ module.exports = {
   validationError,
   notFoundError,
   dbError,
+  authError,
+  noToken
 };

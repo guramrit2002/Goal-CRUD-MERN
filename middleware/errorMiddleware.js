@@ -2,11 +2,14 @@ const errorHandler = (err, req, res, next) => {
   const statusCode = err.statusCode || 500;
 
   let response = {
-    message: err.message || 'Something went wrong',
+    message: err.message,
   };
 
   // 👇 THIS PART WAS MISSING OR WRONG
   if (err.type === 'VALIDATION' && err.errors) {
+    response.errors = err.errors;
+  }
+  if (err.type === 'AUTH' && err.errors) {
     response.errors = err.errors;
   }
 

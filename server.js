@@ -15,6 +15,7 @@ app.use(express.urlencoded({extended:false}))
 
 // Common Routers for Controller
 app.use('/api/goals', require('./routes/goalRoutes'))
+app.use('/api/users', require('./routes/userRoutes'))
 
 // middleware for error handeling
 app.use(errorHandler)

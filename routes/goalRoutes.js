@@ -4,14 +4,15 @@ const {getGoals,
     createGoals,
     updateGoals,
     deleteGoals} = require("../controller/goalController")
+const {protect} = require("../middleware/authMiddleware")
 
 // API Routes
-router.get('/',getGoals)
+router.get('/',protect,getGoals)
 
-router.post('/create',createGoals)
+router.post('/create',protect,createGoals)
 
-router.put('/update/:id',updateGoals)
+router.put('/update/:id',protect,updateGoals)
 
-router.delete('/delete/:id',deleteGoals)
+router.delete('/delete/:id',protect,deleteGoals)
 
 module.exports = router
